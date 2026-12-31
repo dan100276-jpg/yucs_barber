@@ -91,5 +91,442 @@
     </header>
 
     <!-- Desktop Top Bar -->
-    <header class="hidden lg:flex items
-    
+    <header class="hidden lg:flex items-center justify-between px-8 py-5 border-b border-dark-700 bg-dark-900">
+      <div>
+        <h1 class="text-2xl font-bold text-white">Hola Emilio, <span class="text-gold-500">¿qué quieres hacer hoy?</span></h1>
+        <p class="text-sm text-zinc-400" id="desktop-date"></p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="undoLast()" id="btn-undo-top" class="hidden px-4 py-2 text-sm rounded-lg bg-dark-700 hover:bg-zinc-600 text-gold-400 font-medium transition">
+          ↩ Deshacer último
+        </button>
+        <div class="px-4 py-2 rounded-lg card text-sm">
+          Hoy: <span id="top-today-total" class="font-bold text-gold-500">$0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Greeting -->
+    <div class="lg:hidden px-4 pt-5 pb-2">
+      <h1 class="text-xl font-bold text-white">Hola Emilio, <span class="text-gold-500">¿qué quieres hacer hoy?</span></h1>
+    </div>
+
+    <!-- Pages Container -->
+    <main class="flex-1 p-4 lg:p-8 max-w-6xl w-full mx-auto">
+
+      <!-- Toast -->
+      <div id="toast" class="fixed top-4 right-4 z-50 hidden bg-gold-500 text-dark-900 font-semibold px-4 py-3 rounded-xl shadow-lg text-sm"></div>
+
+      <!-- TAB 1: CAJA RÁPIDA -->
+      <section id="tab-caja" class="space-y-6">
+        <!-- Payment Method Switch -->
+        <div class="card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-sm text-zinc-300 font-medium">Método de pago para el próximo registro:</span>
+          <div class="grid grid-cols-2 gap-2 bg-dark-900 p-1 rounded-xl border border-dark-700">
+            <button onclick="setPayment('Efectivo')" id="pay-efectivo" class="px-4 py-2 rounded-lg text-sm font-semibold bg-gold-500 text-dark-900 transition">
+              💵 Efectivo
+            </button>
+            <button onclick="setPayment('Transferencia')" id="pay-transferencia" class="px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition">
+              📱 Transferencia
+            </button>
+          </div>
+        </div>
+
+        <!-- Services Grid -->
+        <div>
+          <h2 class="text-sm uppercase tracking-wider text-zinc-400 font-semibold mb-3">Servicios Rápidos (1 toque)</h2>
+          <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4">
+            <button onclick="addSale('Corte', 150, 'service')" class="tap-btn card hover:border-gold-500 rounded-2xl p-5 text-left transition flex flex-col justify-between h-32">
+              <span class="text-2xl">✂️</span>
+              <div>
+                <div class="font-bold text-lg text-white">Corte</div>
+                <div class="text-gold-500 font-semibold">$150</div>
+              </div>
+            </button>
+            <button onclick="addSale('Barba', 100, 'service')" class="tap-btn card hover:border-gold-500 rounded-2xl p-5 text-left transition flex flex-col justify-between h-32">
+              <span class="text-2xl">🧔</span>
+              <div>
+                <div class="font-bold text-lg text-white">Barba</div>
+                <div class="text-gold-500 font-semibold">$100</div>
+              </div>
+            </button>
+            <button onclick="addSale('Corte + Barba', 220, 'combo')" class="tap-btn card hover:border-gold-500 rounded-2xl p-5 text-left transition flex flex-col justify-between h-32 col-span-2 lg:col-span-1 border-gold-500/40">
+              <span class="text-2xl">🔥</span>
+              <div>
+                <div class="font-bold text-lg text-white">Corte + Barba</div>
+                <div class="text-gold-500 font-semibold">$220</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Products -->
+        <div>
+          <h2 class="text-sm uppercase tracking-wider text-zinc-400 font-semibold mb-3">Ceras y Productos</h2>
+          <div id="quick-products" class="grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4"></div>
+        </div>
+
+        <!-- Undo mobile -->
+        <button onclick="undoLast()" id="btn-undo-mobile" class="lg:hidden hidden w-full py-3 rounded-xl bg-dark-700 text-gold-400 font-semibold text-sm">
+          ↩ Deshacer último registro
+        </button>
+
+        <!-- Recent Today -->
+        <div class="card rounded-2xl p-4 lg:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-white">Últimos movimientos de hoy</h3>
+            <span id="today-count" class="text-xs text-zinc-400">0 registros</span>
+          </div>
+          <div id="recent-list" class="space-y-2 text-sm">
+            <p class="text-zinc-500">Aún no hay movimientos hoy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: GASTOS -->
+      <section id="tab-gastos" class="hidden space-y-6">
+        <div class="grid lg:grid-cols-3 gap-6">
+          <form onsubmit="addExpense(event)" class="card rounded-2xl p-5 space-y-4 lg:col-span-1 h-fit">
+            <h2 class="font-bold text-lg text-white">Registrar Gasto</h2>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Categoría</label>
+              <select id="exp-cat" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-gold-500 outline-none">
+                <option value="Insumos">Navajas / Gel / Insumos</option>
+                <option value="Renta">Renta</option>
+                <option value="Servicios">Luz / Agua / Internet</option>
+                <option value="Limpieza">Limpieza</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Monto ($ MXN)</label>
+              <input id="exp-amount" type="number" required min="1" placeholder="Ej. 120" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-gold-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Nota corta</label>
+              <input id="exp-note" type="text" placeholder="Ej. Caja de navajas" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-gold-500 outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition">
+              + Guardar Gasto
+            </button>
+          </form>
+
+          <div class="card rounded-2xl p-5 lg:col-span-2 overflow-x-auto">
+            <h2 class="font-bold text-lg text-white mb-4">Historial de Gastos</h2>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-zinc-400 border-b border-dark-700">
+                <tr>
+                  <th class="pb-3">Fecha</th>
+                  <th class="pb-3">Categoría</th>
+                  <th class="pb-3">Nota</th>
+                  <th class="pb-3 text-right">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="expenses-table" class="divide-y divide-dark-700/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: INVENTARIO -->
+      <section id="tab-inventario" class="hidden space-y-6">
+        <div class="grid lg:grid-cols-3 gap-6">
+          <form onsubmit="addProduct(event)" class="card rounded-2xl p-5 space-y-4 h-fit">
+            <h2 class="font-bold text-lg text-white">Agregar Producto</h2>
+            <input id="prod-name" type="text" required placeholder="Nombre (ej. Cera Mate)" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-gold-500" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="prod-price" type="number" required min="1" placeholder="Precio venta $" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-gold-500" />
+              <input id="prod-stock" type="number" required min="0" placeholder="Stock inicial" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-gold-500" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-900 font-bold text-sm transition">
+              + Agregar al Inventario
+            </button>
+          </form>
+
+          <div class="card rounded-2xl p-5 lg:col-span-2">
+            <h2 class="font-bold text-lg text-white mb-4">Stock Actual</h2>
+            <div id="inventory-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RESUMEN -->
+      <section id="tab-resumen" class="hidden space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+          <div class="card rounded-2xl p-4">
+            <div class="text-xs text-zinc-400">Ingresos Hoy</div>
+            <div id="sum-today" class="text-2xl font-bold text-gold-500 mt-1">$0</div>
+          </div>
+          <div class="card rounded-2xl p-4">
+            <div class="text-xs text-zinc-400">Ingresos del Mes</div>
+            <div id="sum-month-in" class="text-2xl font-bold text-white mt-1">$0</div>
+          </div>
+          <div class="card rounded-2xl p-4">
+            <div class="text-xs text-zinc-400">Gastos del Mes</div>
+            <div id="sum-month-exp" class="text-2xl font-bold text-red-400 mt-1">$0</div>
+          </div>
+          <div class="card rounded-2xl p-4 border-gold-500/50">
+            <div class="text-xs text-zinc-400">Ganancia Neta (Mes)</div>
+            <div id="sum-month-net" class="text-2xl font-bold text-emerald-400 mt-1">$0</div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="card rounded-2xl p-5 space-y-3">
+            <h3 class="font-bold text-white">Desglose del Mes</h3>
+            <div class="flex justify-between text-sm"><span class="text-zinc-400">Cortes realizados</span><span id="stat-cortes" class="font-bold">0</span></div>
+            <div class="flex justify-between text-sm"><span class="text-zinc-400">Barbas realizadas</span><span id="stat-barbas" class="font-bold">0</span></div>
+            <div class="flex justify-between text-sm"><span class="text-zinc-400">Combos (Corte + Barba)</span><span id="stat-combos" class="font-bold">0</span></div>
+            <div class="flex justify-between text-sm"><span class="text-zinc-400">Productos vendidos</span><span id="stat-prods" class="font-bold">0</span></div>
+            <hr class="border-dark-700" />
+            <div class="flex justify-between text-sm"><span class="text-zinc-400">Efectivo (Hoy)</span><span id="stat-cash" class="font-bold text-gold-400">$0</span></div>
+            <div class="flex justify-between text-sm"><span class="text-zinc-400">Transferencia (Hoy)</span><span id="stat-trans" class="font-bold text-blue-400">$0</span></div>
+          </div>
+
+          <div class="card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-white mb-2">Reporte listo para WhatsApp</h3>
+              <pre id="wa-preview" class="bg-dark-900 border border-dark-700 rounded-xl p-4 text-xs text-zinc-300 whitespace-pre-wrap font-mono"></pre>
+            </div>
+            <button onclick="copyReport()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+              📋 Copiar Reporte para WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-dark-800 border-t border-dark-700 grid grid-cols-4 z-30">
+    <button onclick="switchTab('caja')" id="mob-caja" class="py-3 flex flex-col items-center text-[11px] font-medium active-tab">
+      <span class="text-lg">✂️</span>Caja
+    </button>
+    <button onclick="switchTab('gastos')" id="mob-gastos" class="py-3 flex flex-col items-center text-[11px] font-medium text-zinc-400">
+      <span class="text-lg">💸</span>Gastos
+    </button>
+    <button onclick="switchTab('inventario')" id="mob-inventario" class="py-3 flex flex-col items-center text-[11px] font-medium text-zinc-400">
+      <span class="text-lg">🧴</span>Stock
+    </button>
+    <button onclick="switchTab('resumen')" id="mob-resumen" class="py-3 flex flex-col items-center text-[11px] font-medium text-zinc-400">
+      <span class="text-lg">📊</span>Resumen
+    </button>
+  </nav>
+
+  <script>
+    let paymentMethod = 'Efectivo';
+    let state = JSON.parse(localStorage.getItem('yucs_state')) || {
+      sales: [],
+      expenses: [],
+      products: [
+        { id: 1, name: 'Cera Mate', price: 180, stock: 6 },
+        { id: 2, name: 'Aceite p/ Barba', price: 200, stock: 2 },
+        { id: 3, name: 'Polvo Textura', price: 220, stock: 5 }
+      ]
+    };
+
+    const todayStr = () => new Date().toISOString().split('T')[0];
+    const monthStr = () => todayStr().slice(0, 7);
+
+    function save() {
+      localStorage.setItem('yucs_state', JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function setPayment(method) {
+      paymentMethod = method;
+      const ef = document.getElementById('pay-efectivo');
+      const tr = document.getElementById('pay-transferencia');
+      if (method === 'Efectivo') {
+        ef.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-gold-500 text-dark-900 transition';
+        tr.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition';
+      } else {
+        tr.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-gold-500 text-dark-900 transition';
+        ef.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-zinc-400 hover:text-white transition';
+      }
+    }
+
+    function addSale(name, price, type, prodId = null) {
+      if (prodId) {
+        const p = state.products.find(x => x.id === prodId);
+        if (!p || p.stock <= 0) return showToast('Sin stock disponible');
+        p.stock -= 1;
+      }
+      state.sales.unshift({
+        id: Date.now(),
+        name,
+        price,
+        type,
+        prodId,
+        payment: paymentMethod,
+        date: todayStr(),
+        time: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
+      });
+      save();
+      showToast(`Registrado: ${name} ($${price})`);
+    }
+
+    function undoLast() {
+      if (state.sales.length === 0) return;
+      const last = state.sales.shift();
+      if (last.prodId) {
+        const p = state.products.find(x => x.id === last.prodId);
+        if (p) p.stock += 1;
+      }
+      save();
+      showToast(`Se deshizo: ${last.name}`);
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      const category = document.getElementById('exp-cat').value;
+      const amount = Number(document.getElementById('exp-amount').value);
+      const note = document.getElementById('exp-note').value || '-';
+      state.expenses.unshift({ id: Date.now(), date: todayStr(), category, amount, note });
+      e.target.reset();
+      save();
+      showToast(`Gasto guardado: -$${amount}`);
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('prod-name').value;
+      const price = Number(document.getElementById('prod-price').value);
+      const stock = Number(document.getElementById('prod-stock').value);
+      state.products.push({ id: Date.now(), name, price, stock });
+      e.target.reset();
+      save();
+      showToast(`Producto agregado: ${name}`);
+    }
+
+    function adjustStock(id, delta) {
+      const p = state.products.find(x => x.id === id);
+      if (p) {
+        p.stock = Math.max(0, p.stock + delta);
+        save();
+      }
+    }
+
+    function switchTab(tab) {
+      ['caja', 'gastos', 'inventario', 'resumen'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`mob-${t}`).classList.toggle('active-tab', t === tab);
+        document.getElementById(`mob-${t}`).classList.toggle('text-zinc-400', t !== tab);
+        document.getElementById(`side-${t}`).classList.toggle('active-sidebar', t === tab);
+      });
+    }
+
+    function renderAll() {
+      const dateFmt = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('mobile-date').textContent = dateFmt;
+      document.getElementById('desktop-date').textContent = dateFmt;
+
+      // Quick products
+      const qp = document.getElementById('quick-products');
+      qp.innerHTML = state.products.map(p => `
+        <button onclick="addSale('${p.name}', ${p.price}, 'product', ${p.id})" class="tap-btn card hover:border-gold-500 rounded-2xl p-4 text-left transition flex flex-col justify-between h-28 ${p.stock === 0 ? 'opacity-40' : ''}">
+          <div class="flex justify-between items-start w-full">
+            <span class="text-xl">🧴</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${p.stock < 3 ? 'bg-red-500/20 text-red-400' : 'bg-dark-700 text-zinc-300'}">${p.stock} pzs</span>
+          </div>
+          <div>
+            <div class="font-semibold text-sm text-white truncate">${p.name}</div>
+            <div class="text-gold-500 font-semibold text-sm">$${p.price}</div>
+          </div>
+        </button>
+      `).join('');
+
+      // Inventory list
+      document.getElementById('inventory-list').innerHTML = state.products.map(p => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-dark-900 border ${p.stock < 3 ? 'border-red-500/50' : 'border-dark-700'}">
+          <div>
+            <div class="font-semibold text-white text-sm">${p.name}</div>
+            <div class="text-xs text-zinc-400">$${p.price} c/u ${p.stock < 3 ? '<span class="text-red-400 font-semibold ml-1">• Poco stock</span>' : ''}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="adjustStock(${p.id}, -1)" class="w-8 h-8 rounded-lg bg-dark-700 hover:bg-zinc-600 text-white font-bold">-</button>
+            <span class="w-8 text-center font-bold text-sm">${p.stock}</span>
+            <button onclick="adjustStock(${p.id}, 1)" class="w-8 h-8 rounded-lg bg-gold-500 hover:bg-gold-400 text-dark-900 font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Today sales
+      const todaySales = state.sales.filter(s => s.date === todayStr());
+      const monthSales = state.sales.filter(s => s.date.startsWith(monthStr()));
+      const monthExp = state.expenses.filter(e => e.date.startsWith(monthStr()));
+
+      const todayTotal = todaySales.reduce((a, b) => a + b.price, 0);
+      const monthIn = monthSales.reduce((a, b) => a + b.price, 0);
+      const monthExpTotal = monthExp.reduce((a, b) => a + b.amount, 0);
+      const cashToday = todaySales.filter(s => s.payment === 'Efectivo').reduce((a, b) => a + b.price, 0);
+      const transToday = todaySales.filter(s => s.payment === 'Transferencia').reduce((a, b) => a + b.price, 0);
+
+      document.getElementById('top-today-total').textContent = `$${todayTotal}`;
+      document.getElementById('today-count').textContent = `${todaySales.length} registros`;
+      document.getElementById('btn-undo-top').classList.toggle('hidden', state.sales.length === 0);
+      document.getElementById('btn-undo-mobile').classList.toggle('hidden', state.sales.length === 0);
+
+      document.getElementById('recent-list').innerHTML = todaySales.length
+        ? todaySales.slice(0, 6).map(s => `
+            <div class="flex justify-between items-center py-2 border-b border-dark-700/50 last:border-0">
+              <div>
+                <span class="text-white font-medium">${s.name}</span>
+                <span class="text-xs text-zinc-500 ml-2">${s.time} • ${s.payment}</span>
+              </div>
+              <span class="font-bold text-gold-400">+$${s.price}</span>
+            </div>
+          `).join('')
+        : '<p class="text-zinc-500">Aún no hay movimientos hoy.</p>';
+
+      // Expenses table
+      document.getElementById('expenses-table').innerHTML = state.expenses.length
+        ? state.expenses.map(e => `
+            <tr>
+              <td class="py-3 text-zinc-400">${e.date}</td>
+              <td class="py-3 font-medium text-white">${e.category}</td>
+              <td class="py-3 text-zinc-300">${e.note}</td>
+              <td class="py-3 text-right font-bold text-red-400">-$${e.amount}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" class="py-4 text-zinc-500 text-center">Sin gastos registrados.</td></tr>';
+
+      // Summary KPIs
+      document.getElementById('sum-today').textContent = `$${todayTotal}`;
+      document.getElementById('sum-month-in').textContent = `$${monthIn}`;
+      document.getElementById('sum-month-exp').textContent = `$${monthExpTotal}`;
+      document.getElementById('sum-month-net').textContent = `$${monthIn - monthExpTotal}`;
+
+      const cortes = monthSales.filter(s => s.name === 'Corte').length;
+      const barbas = monthSales.filter(s => s.name === 'Barba').length;
+      const combos = monthSales.filter(s => s.type === 'combo').length;
+      const prods = monthSales.filter(s => s.type === 'product').length;
+
+      document.getElementById('stat-cortes').textContent = cortes;
+      document.getElementById('stat-barbas').textContent = barbas;
+      document.getElementById('stat-combos').textContent = combos;
+      document.getElementById('stat-prods').textContent = prods;
+      document.getElementById('stat-cash').textContent = `$${cashToday}`;
+      document.getElementById('stat-trans').textContent = `$${transToday}`;
+
+      const report = `YUCS BARBER SHOP - RESUMEN\nFecha: ${todayStr()}\n--------------------\nHoy: $${todayTotal} (${todaySales.length} mov.)\n• Efectivo: $${cashToday}\n• Transferencia: $${transToday}\n\nAcumulado del Mes:\n• Ingresos: $${monthIn}\n• Gastos: $${monthExpTotal}\n• Ganancia neta: $${monthIn - monthExpTotal}\n• Cortes: ${cortes} | Barbas: ${barbas} | Combos: ${combos} | Productos: ${prods}`;
+      document.getElementById('wa-preview').textContent = report;
+    }
+
+    function copyReport() {
+      const txt = document.getElementById('wa-preview').textContent;
+      navigator.clipboard.writeText(txt);
+      showToast('Reporte copiado para WhatsApp');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

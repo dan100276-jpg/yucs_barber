@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YUCS Barber Shop | Agenda tu Cita</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' },
+            dark: { 900: '#0F0F11', 800: '#18181B', 700: '#27272A' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #0F0F11; color: #F4F4F5; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background-color: #18181B; border: 1px solid #27272A; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-dark-900/95 backdrop-blur border-b border-dark-700">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <svg viewBox="0 0 260 120" class="w-28 h-auto" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#F59E0B">
+            <path d="M116 12 L130 31 L144 12 L147 14 L132 34 L138 42 C141 40 146 41 148 45 C150 49 148 54 144 55 C140 57 135 55 134 50 C133 48 134 45 135 44 L130 37 L125 44 C126 45 127 48 126 50 C125 55 120 57 116 55 C112 54 110 49 112 45 C114 41 119 40 122 42 L128 34 L113 14 Z"/>
+            <text x="130" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="bold" letter-spacing="4">YUCS</text>
+            <text x="130" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="4">BARBER SHOP</text>
+          </g>
+        </svg>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+        <a href="#servicios" class="hover:text-gold-500 transition">Servicios</a>
+        <a href="#agendar" class="hover:text-gold-500 transition">Agendar</a>
+        <a href="#ubicacion" class="hover:text-gold-500 transition">Ubicación</a>
+      </nav>
+      <a href="#agendar" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-900 font-bold text-sm transition">
+        Agendar Cita
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 py-14 lg:py-24 text-center">
+    <span class="inline-block px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold mb-4">
+      Mérida / Kanasín, Yucatán
+    </span>
+    <h1 class="text-4xl lg:text-6xl font-extrabold text-white tracking-tight">
+      Tu corte, tu estilo,<br /><span class="text-gold-500">al nivel que mereces.</span>
+    </h1>
+    <p class="text-zinc-400 mt-4 max-w-xl mx-auto text-sm lg:text-base">
+      Agenda tu lugar en segundos directo por WhatsApp y olvídate de hacer fila. Atención personalizada por Jesús Emilio.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+      <a href="#agendar" class="px-8 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-900 font-bold text-sm transition">
+        Reservar ahora
+      </a>
+      <a href="#servicios" class="px-8 py-3.5 rounded-xl card hover:border-gold-500 text-white font-semibold text-sm transition">
+        Ver precios
+      </a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="servicios" class="max-w-6xl mx-auto px-4 py-12 w-full">
+    <h2 class="text-2xl lg:text-3xl font-bold text-center text-white mb-2">Nuestros Servicios</h2>
+    <p class="text-center text-zinc-400 text-sm mb-8">Toca un servicio para seleccionarlo automáticamente en tu cita</p>
+    <div class="grid md:grid-cols-3 gap-4 lg:gap-6">
+      <div onclick="selectService('Corte Clásico / Fade - $150')" class="card hover:border-gold-500 rounded-2xl p-6 cursor-pointer transition flex flex-col justify-between">
+        <div>
+          <div class="text-3xl mb-3">✂️</div>
+          <h3 class="font-bold text-xl text-white">Corte Clásico / Fade</h3>
+          <p class="text-zinc-400 text-sm mt-2">Degradado limpio, peinado y perfilado de contornos con navaja.</p>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-gold-500 font-bold text-2xl">$150</span>
+          <span class="text-xs text-zinc-300">Elegir →</span>
+        </div>
+      </div>
+
+      <div onclick="selectService('Barba y Toalla Caliente - $100')" class="card hover:border-gold-500 rounded-2xl p-6 cursor-pointer transition flex flex-col justify-between">
+        <div>
+          <div class="text-3xl mb-3">🧔</div>
+          <h3 class="font-bold text-xl text-white">Barba y Perfilado</h3>
+          <p class="text-zinc-400 text-sm mt-2">Alineado con navaja, hidratación y aceite para barba.</p>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-gold-500 font-bold text-2xl">$100</span>
+          <span class="text-xs text-zinc-300">Elegir →</span>
+        </div>
+      </div>
+
+      <div onclick="selectService('Combo Corte + Barba - $220')" class="card border-gold-500/50 hover:border-gold-500 rounded-2xl p-6 cursor-pointer transition flex flex-col justify-between">
+        <div>
+          <div class="text-3xl mb-3">🔥</div>
+          <h3 class="font-bold text-xl text-white">Combo Corte + Barba</h3>
+          <p class="text-zinc-400 text-sm mt-2">La experiencia completa para salir listo para cualquier ocasión.</p>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-gold-500 font-bold text-2xl">$220</span>
+          <span class="text-xs text-gold-400 font-semibold">Más pedido →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="agendar" class="max-w-3xl mx-auto px-4 py-12 w-full">
+    <div class="card rounded-3xl p-6 lg:p-8 border-gold-500/30">
+      <h2 class="text-2xl font-bold text-white text-center mb-1">Agenda tu Cita</h2>
+      <p class="text-zinc-400 text-sm text-center mb-6">Al confirmar se abrirá WhatsApp con los datos de tu cita</p>
+
+      <form onsubmit="sendBooking(event)" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Tu Nombre</label>
+            <input id="client-name" type="text" required placeholder="Ej. Carlos" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Servicio</label>
+            <select id="client-service" class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold-500">
+              <option value="Corte Clásico / Fade - $150">Corte Clásico / Fade - $150</option>
+              <option value="Barba y Toalla Caliente - $100">Barba y Perfilado - $100</option>
+              <option value="Combo Corte + Barba - $220">Combo Corte + Barba - $220</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Fecha</label>
+            <input id="client-date" type="date" required class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Hora aproximada</label>
+            <input id="client-time" type="time" required class="w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-gold-500" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition mt-2">
+          Confirmar Cita por WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section id="ubicacion" class="max-w-6xl mx-auto px-4 py-12 w-full">
+    <div class="grid lg:grid-cols-2 gap-6 items-center card rounded-3xl p-6 lg:p-8">
+      <div class="space-y-3">
+        <h2 class="text-2xl font-bold text-white">Ubicación y Horarios</h2>
+        <p class="text-zinc-400 text-sm">Mérida / Kanasín, Yucatán, México</p>
+        <div class="text-sm text-zinc-300 space-y-1 pt-2">
+          <p><strong class="text-gold-400">Lunes a Sábado:</strong> 10:00 AM – 8:00 PM</p>
+          <p><strong class="text-gold-400">Domingo:</strong> Previa cita</p>
+        </div>
+      </div>
+      <div class="w-full h-64 rounded-2xl overflow-hidden border border-dark-700">
+        <iframe
+          class="w-full h-full"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Kanasin,Yucatan,Mexico&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-auto border-t border-dark-700 py-6 text-center text-xs text-zinc-500">
+    © 2026 YUCS Barber Shop — Jesús Emilio Sarabia Cabrera
+  </footer>
+
+  <script>
+    // Cambia este número por el WhatsApp real de Emilio (52 + 10 dígitos)
+    const BARBER_WHATSAPP = '529990000000';
+
+    function selectService(val) {
+      document.getElementById('client-service').value = val;
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value;
+      const service = document.getElementById('client-service').value;
+      const date = document.getElementById('client-date').value;
+      const time = document.getElementById('client-time').value;
+
+      const msg = `Hola Emilio, quiero agendar una cita en *YUCS Barber Shop*:%0A%0A• *Nombre:* ${encodeURIComponent(name)}%0A• *Servicio:* ${encodeURIComponent(service)}%0A• *Fecha:* ${date}%0A• *Hora:* ${time}`;
+      window.open(`https://wa.me/${BARBER_WHATSAPP}?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
